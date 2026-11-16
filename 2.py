@@ -13,5 +13,5 @@ def factorial_iter(n: int) -> int:
     return result
 
 
-print(factorial(5))       # 120
+print(factorial(5))  # 120
 print(factorial_iter(5))  # 120
