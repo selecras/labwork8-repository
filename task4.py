@@ -36,8 +36,9 @@ def binary_search(arr, target, low=0, high=None):
         return binary_search(arr, target, low, mid - 1)
 
 
-# Тесты
-print(sum_digits(12345))  # 15
-print(reverse_string("Python"))  # nohtyP
-print(is_palindrome("racecar"))  # True
-print(binary_search([1, 2, 3, 4, 5], 3))  # 2
+if __name__ == "__main__":
+    # Тесты
+    print(sum_digits(12345))  # 15
+    print(reverse_string("Python"))  # nohtyP
+    print(is_palindrome("racecar"))  # True
+    print(binary_search([1, 2, 3, 4, 5], 3))  # 2
