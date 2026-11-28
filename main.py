@@ -1,5 +1,4 @@
-from pandas import read_sql
-
+from sys import setrecursionlimit
 from geometry import circle_area, rectangle_area, triangle_area
 from math_utils import gcd, lcm, is_perfect
 from list_utils import quicksort, binary_search as b_search_list, filtration
@@ -7,6 +6,9 @@ from task1 import is_prime
 from task2 import factorial_recursive, factorial_iter
 from task4 import sum_digits, reverse_string, is_palindrome, binary_search as b_search_recursive
 from ind2 import power_recursion, power_iteration
+
+setrecursionlimit(999999)
+
 
 def get_choice(correct: list | tuple | set, prompt: str) -> str:
     choice = input(prompt)
@@ -16,7 +18,7 @@ def get_choice(correct: list | tuple | set, prompt: str) -> str:
     return choice
 
 
-def try_except(type_in: type, prompt: str="", cond: str=""):
+def read_value(type_in: type, prompt: str= "", cond: str= ""):
     while True:
         try:
             result = type_in(input(prompt))
@@ -37,7 +39,7 @@ def try_except(type_in: type, prompt: str="", cond: str=""):
             print("Некорректный ввод")
 
 
-def try_except_list(type_in: type=int, prompt: str="Введите элементы списка через пробел: "):
+def read_list(type_in: type=int, prompt: str= "Введите элементы списка через пробел: "):
     while True:
         try:
             return list(map(type_in, input(prompt).split()))
@@ -55,20 +57,21 @@ def geometry():
 
     match choice:
         case '1':
-            radius = try_except(float, "Введите радиус круга: ", '>0')
+            radius = read_value(float, "Введите радиус круга: ", '>0')
             result = circle_area(radius)
         case '2':
-            a = try_except(int, "Введите сторону a: ", '>0')
-            b = try_except(int, "Введите сторону b: ", ">0")
+            a = read_value(int, "Введите сторону a: ", '>0')
+            b = read_value(int, "Введите сторону b: ", ">0")
             result = rectangle_area(a, b)
         case '3':
-            a = try_except(int, "Введите сторону a: ", '>0')
-            b = try_except(int, "Введите сторону b: ", ">0")
-            c = try_except(int, "Введите сторону c: ", '>0')
-            if a + b > c and a + c > b and a + b > c:
+            a = read_value(int, "Введите сторону a: ", '>0')
+            b = read_value(int, "Введите сторону b: ", ">0")
+            c = read_value(int, "Введите сторону c: ", '>0')
+            if a + b > c and a + c > b and b + c > a:
                 result = triangle_area(a, b, c)
             else:
                 print("Треугольник невырожденный")
+                return
         case _:
             return
 
@@ -88,30 +91,30 @@ def math_funcs():
 
     match choice:
         case '1':
-            a = try_except(int, "Введите число a: ", '>0')
-            b = try_except(int, "Введите число b: ", ">0")
+            a = read_value(int, "Введите число a: ", '>0')
+            b = read_value(int, "Введите число b: ", ">0")
             print(f"НОД({a}, {b}) = {gcd(a, b)}")
         case '2':
-            a = try_except(int, "Введите число a: ", '>0')
-            b = try_except(int, "Введите число b: ", ">0")
+            a = read_value(int, "Введите число a: ", '>0')
+            b = read_value(int, "Введите число b: ", ">0")
             print(f"НОК({a}, {b}) = {lcm(a, b)}")
         case '3':
-            a = try_except(int, "Введите число: ", '>0')
+            a = read_value(int, "Введите число: ", '>0')
             if is_perfect(a):
                 print(f"Число {a} совершенно...")
             else:
                 print(f"Число {a} несовершенно. Никто не идеален.")
         case '4':
-            a = try_except(int, "Введите число: ", '>0')
+            a = read_value(int, "Введите число: ", '>0')
             if is_prime(a):
                 print(f"Число {a} -- простое")
             else:
                 print(f"Число {a} -- составное")
         case '5':
-            a = try_except(int, "Введите число: ", '>0')
+            a = read_value(int, "Введите число: ", '>=0')
             print(f"{a}! = {factorial_recursive(a)}")
         case '6':
-            a = try_except(int, "Введите число: ", '>0')
+            a = read_value(int, "Введите число: ", '>=0')
             print(f"{a}! = {factorial_iter(a)}")
         case _:
             return
@@ -128,20 +131,20 @@ def recursive_algorithms():
     choice = get_choice(('1', '2', '3', '4', '0'), "Выберите алгоритм: ")
     match choice:
         case '1':
-            a = try_except(int, "Введите число: ", ">0")
+            a = read_value(int, "Введите число: ", ">0")
             print(f"Сумма цифр числа {a} = {sum_digits(a)}")
         case '2':
-            s = try_except(str, "Введите строку: ")
+            s = read_value(str, "Введите строку: ")
             print(f"{s} наоборот -- {reverse_string(s)}")
         case '3':
-            s = try_except(str, "Введите строку")
+            s = read_value(str, "Введите строку")
             if is_palindrome(s):
                 print(f"{s} -- палиндром")
             else:
                 print(f"{s} -- не палиндром")
         case '4':
-            lst = quicksort(try_except_list(type_in=float))
-            target = try_except(float, "Число для поиска: ")
+            lst = quicksort(read_list(type_in=float))
+            target = read_value(float, "Число для поиска: ")
             result = b_search_recursive(lst, target)
             if result != -1:
                 print(f"Число {target} находится под индексом {result}")
@@ -159,13 +162,15 @@ def list_algorithms():
     print("0. Назад")
 
     choice = get_choice(('1', '2', '3', '0'), "Выберите алгоритм: ")
-    lst = try_except_list(type_in=float)
+    if choice == "0":
+        return
+    lst = read_list(type_in=float)
     match choice:
         case '1':
             print(quicksort(lst))
         case '2':
             lst = quicksort(lst)
-            target = try_except(float, "Введите число для поиска: ")
+            target = read_value(float, "Введите число для поиска: ")
             result = b_search_list(lst, target)
             if result != -1:
                 print(f"Число {target} находится под индексом {result}")
@@ -176,8 +181,6 @@ def list_algorithms():
             condition = get_choice(whitelist, 'Введите критерий: ')
             result = filtration(lst, condition)
             print(f"Результат: {result}")
-        case _:
-            return
 
 
 def power_algorithms():
@@ -187,22 +190,23 @@ def power_algorithms():
     print("0. Назад")
 
     choice = get_choice(('1', '2', '0'), 'Выберите способ: ')
-    num = try_except(int, "Введите число для возведения: ", ">0")
-    power = try_except(int, "Введите степень: ", ">0")
+    if choice == "0":
+        return
+    num = read_value(int, "Введите число для возведения: ", ">0")
+    power = read_value(int, "Введите степень: ", ">0")
     while num > 100000 or power > 100000:
         print("Некорректный выбор")
-        num = try_except(int, "Введите число для возведения: ", ">0")
-        power = try_except(int, "Введите степень: ", ">0")
+        num = read_value(int, "Введите число для возведения: ", ">0")
+        power = read_value(int, "Введите степень: ", ">0")
 
     match choice:
         case "1":
             result = power_recursion(num, power)
         case "2":
             result = power_iteration(num, power)
-        case "0":
-            return
 
     print(f"{num}^{power} = {result}")
+
 
 def main():
     while True:

@@ -2,7 +2,6 @@ from random import choice
 
 
 def quicksort(nums: list) -> list:
-    nums = list(map(float, nums))
     # если длина списка <= 1, то он очевидно отсортирован
     if len(nums) <= 1:
         return nums
@@ -30,8 +29,7 @@ def quicksort(nums: list) -> list:
     return left + elems + right
 
 
-def binary_search(nums: list, to_find: float) -> int | None:
-    nums = list(map(float, nums))
+def binary_search(nums: list, to_find: float) -> int:
     low = 0
     high = len(nums) - 1
     while low <= high:
@@ -55,7 +53,8 @@ def filtration(nums: list, condition: str) -> list:
         filtered list
     """
     nums = list(map(float, nums))
-    if condition.lower().strip() not in (
+    condition = condition.lower().strip()
+    if condition not in (
         "even",
         "odd",
         "positive",
@@ -66,11 +65,12 @@ def filtration(nums: list, condition: str) -> list:
     ):
         raise ValueError("Unknown condition")
 
+
     match condition:
         case "even":
             nums = [i for i in nums if i % 2 == 0]
         case "odd":
-            nums = [i for i in nums if i % 2]
+            nums = [i for i in nums if i % 2 == 1]
         case "positive":
             nums = [i for i in nums if i > 0]
         case "zero":
@@ -78,8 +78,8 @@ def filtration(nums: list, condition: str) -> list:
         case "negative":
             nums = [i for i in nums if i < 0]
         case "float":
-            nums = [i for i in nums if int(i) != i]
+            nums = [i for i in nums if not i.is_integer()]
         case "int":
-            nums = [i for i in nums if int(i) == i]
+            nums = [i for i in nums if i.is_integer()]
 
     return nums

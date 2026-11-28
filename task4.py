@@ -1,5 +1,6 @@
 def sum_digits(n: int) -> int:
     """Сумма цифр числа."""
+    n = abs(n)
     if n < 10:
         return n
     return n % 10 + sum_digits(n // 10)
@@ -14,6 +15,7 @@ def reverse_string(s: str) -> str:
 
 def is_palindrome(s: str) -> bool:
     """Проверка палиндрома."""
+    s = s.lower().replace(" ", "")
     if len(s) <= 1:
         return True
     if s[0] != s[-1]:
@@ -21,7 +23,7 @@ def is_palindrome(s: str) -> bool:
     return is_palindrome(s[1:-1])
 
 
-def binary_search(arr, target, low=0, high=None):
+def binary_search(arr, target, low=0, high=None) -> int:
     """Бинарный поиск."""
     if high is None:
         high = len(arr) - 1
