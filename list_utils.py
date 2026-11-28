@@ -65,7 +65,6 @@ def filtration(nums: list, condition: str) -> list:
     ):
         raise ValueError("Unknown condition")
 
-
     match condition:
         case "even":
             nums = [i for i in nums if i % 2 == 0]

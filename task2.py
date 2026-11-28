@@ -12,6 +12,7 @@ def factorial_iter(n: int) -> int:
         result *= i
     return result
 
+
 if __name__ == "__main__":
     print(factorial_recursive(5))  # 120
     print(factorial_iter(5))  # 120
