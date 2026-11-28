@@ -30,7 +30,7 @@ def quicksort(nums: list) -> list:
     return left + elems + right
 
 
-def binary_search(nums: list, to_find: int | float) -> int | None:
+def binary_search(nums: list, to_find: float) -> int | None:
     nums = list(map(float, nums))
     low = 0
     high = len(nums) - 1
