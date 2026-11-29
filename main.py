@@ -1,7 +1,9 @@
 from sys import setrecursionlimit
+
 from geometry import circle_area, rectangle_area, triangle_area
-from math_utils import gcd, lcm, is_perfect
+from ind2 import power_recursion, power_iteration
 from list_utils import quicksort, binary_search as b_search_list, filtration
+from math_utils import gcd, lcm, is_perfect
 from task1 import is_prime
 from task2 import factorial_recursive, factorial_iter
 from task4 import (
@@ -10,7 +12,6 @@ from task4 import (
     is_palindrome,
     binary_search as b_search_recursive,
 )
-from ind2 import power_recursion, power_iteration
 
 setrecursionlimit(999999)
 
@@ -64,21 +65,39 @@ def geometry():
 
     match choice:
         case "1":
-            radius = read_value(float, "Введите радиус круга: ", ">0")
-            result = circle_area(radius)
+            while True:
+                try:
+                    radius = read_value(float, "Введите радиус круга: ", ">0")
+                    result = circle_area(radius)
+                    break
+                except TypeError:
+                    print("Неверное значение")
+                except ValueError:
+                    print("Радиус круга должен быть больше 0")
+
         case "2":
-            a = read_value(int, "Введите сторону a: ", ">0")
-            b = read_value(int, "Введите сторону b: ", ">0")
-            result = rectangle_area(a, b)
+            while True:
+                try:
+                    a = read_value(int, "Введите сторону a: ", ">0")
+                    b = read_value(int, "Введите сторону b: ", ">0")
+                    result = rectangle_area(a, b)
+                    break
+                except TypeError:
+                    print("Неверные значение")
+                except ValueError:
+                    print("Стороны прямоугольника должны быть больше 0")
         case "3":
-            a = read_value(int, "Введите сторону a: ", ">0")
-            b = read_value(int, "Введите сторону b: ", ">0")
-            c = read_value(int, "Введите сторону c: ", ">0")
-            if a + b > c and a + c > b and b + c > a:
-                result = triangle_area(a, b, c)
-            else:
-                print("Треугольник невырожденный")
-                return
+            while True:
+                try:
+                    a = read_value(int, "Введите сторону a: ", ">0")
+                    b = read_value(int, "Введите сторону b: ", ">0")
+                    c = read_value(int, "Введите сторону c: ", ">0")
+                    result = triangle_area(a, b, c)
+                    break
+                except TypeError:
+                    print("Неверные значения")
+                except ValueError:
+                    print("Треугольник невырожденный")
         case _:
             return
 

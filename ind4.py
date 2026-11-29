@@ -1,6 +1,7 @@
+import time
 from functools import lru_cache
 from sys import setrecursionlimit
-import time
+
 setrecursionlimit(9999)
 
 

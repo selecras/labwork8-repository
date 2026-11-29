@@ -1,7 +1,8 @@
-from typing import Callable
 from random import choice
+from typing import Callable
 
-def key_quicksort(lst: list, key: Callable=lambda x: x) -> list:
+
+def key_quicksort(lst: list, key: Callable = lambda x: x) -> list:
     # если длина списка <= 1, то он очевидно отсортирован
     if len(lst) <= 1:
         return lst
@@ -49,9 +50,9 @@ def main():
             lst = input("Введите элементы списка через пробел: ").split()
 
         match user_choice:
-            case '1':
+            case "1":
                 result = key_quicksort(lst, key=lambda x: len(x))
-            case '2':
+            case "2":
                 result = key_quicksort(lst)
 
         print(f"Отсортированный список {result}")
